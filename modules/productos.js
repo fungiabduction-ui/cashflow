@@ -414,7 +414,7 @@ export function guardarProductoModal(){
   const listaPrecioId=document.getElementById('pm-lista-id')?.value||null;
   const usaLista=listaPrecioId&&listaPrecioId!=='__nueva';
   const tipoFijo=document.getElementById('tb-fijo')?.classList.contains('active');
-  const tipo=tipoFijo?'fijo':'tramos';
+  const tipo=!usaLista&&tipoFijo?'fijo':'tramos'; // con lista asignada siempre por tramos
   let tramos;
   if(usaLista){
     // tramos se derivan de la lista — guardamos los de la lista como copia
